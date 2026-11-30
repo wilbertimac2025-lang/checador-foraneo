@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <meta name="theme-color" content="#0f2a4a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Checador" />
+  <title>Control de Asistencia</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icono.png" />
+  <link rel="apple-touch-icon" href="./icono.png" />
+
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #f1f5f9;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .card {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      max-width: 430px;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 12px 30px rgba(15, 42, 74, 0.12);
+      border-top: 6px solid #0f2a4a;
+    }
+    .watermark {
+      position: absolute;
+      right: -24px;
+      bottom: -24px;
+      width: 190px;
+      opacity: 0.045;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+    }
+    .content { position: relative; z-index: 1; }
+    .brand-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .brand-logo {
+      max-height: 56px;
+      max-width: 220px;
+      width: auto;
+      object-fit: contain;
+      margin-bottom: 10px;
+    }
+    .badge {
+      display: inline-block;
+      background: #eef2ff;
+      color: #0f2a4a;
+      border: 1px solid rgba(201, 162, 39, 0.5);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+    h1 { margin: 0 0 4px; font-size: 20px; color: #0f2a4a; }
+    .sub { margin: 0; font-size: 13px; color: #64748b; }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .field { margin-bottom: 14px; }
+    .row-2 .field { margin-bottom: 0; }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    input {
+      width: 100%;
+      padding: 13px 12px;
+      font-size: 16px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      outline: none;
+      background: #ffffff;
+      color: #0f172a;
+    }
+    input:focus {
+      border-color: #0f2a4a;
+      box-shadow: 0 0 0 3px rgba(15, 42, 74, 0.08);
+    }
+    #empId { text-transform: uppercase; }
+    #empPin { text-align: center; letter-spacing: 4px; font-weight: 700; }
+    .btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    button {
+      padding: 14px 10px;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s;
+    }
+    button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-in { background: #0f2a4a; color: #ffffff; }
+    .btn-out { background: #c9a227; color: #0f172a; }
+    .btn-visit {
+      grid-column: span 2;
+      background: #ffffff;
+      color: #0f2a4a;
+      border: 1.5px solid #0f2a4a;
+      padding: 12px 10px;
+      font-size: 14px;
+    }
+    .status {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      display: none;
+      word-break: break-word;
+    }
+    .ok { background: #ecfdf5; border: 1px solid #10b981; color: #065f46; display: block; }
+    .warn { background: #fffbeb; border: 1px solid #f59e0b; color: #92400e; display: block; }
+    .err { background: #fef2f2; border: 1px solid #ef4444; color: #991b1b; display: block; }
+    .info { background: #eff6ff; border: 1px solid #3b82f6; color: #1e3a8a; display: block; }
+    .footer {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="./logo.png" alt="" class="watermark" onerror="this.style.display='none'" />
+
+    <div class="content">
+      <div class="brand-header">
+        <img src="./logo.png" alt="Logo corporativo" class="brand-logo" onerror="this.style.display='none'" />
+        <span class="badge">PERSONAL FORÁNEO</span>
+        <h1>Control de Asistencia</h1>
+        <p class="sub">GPS en tiempo real y hora oficial del servidor</p>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="empId">ID Empleado</label>
+          <input type="text" id="empId" placeholder="EMP01" autocomplete="username" />
+        </div>
+        <div class="field">
+          <label for="empPin">PIN (4 dígitos)</label>
+          <input type="password" id="empPin" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" autocomplete="off" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="empNota">Lugar, Obra o Cliente</label>
+        <input type="text" id="empNota" placeholder="Ej. Obra Norte / Visita cliente (obligatorio en Visita)" maxlength="120" />
+      </div>
+
+      <div class="btn-group">
+        <button id="btnEntrada" class="btn-in" onclick="checar('ENTRADA')">Registrar Entrada</button>
+        <button id="btnSalida" class="btn-out" onclick="checar('SALIDA')">Registrar Salida</button>
+        <button id="btnVisita" class="btn-visit" onclick="checar('VISITA')">Registrar Visita en Ruta</button>
+      </div>
+
+      <div id="statusBox" class="status"></div>
+      <div class="footer" id="devTag"></div>
+    </div>
+  </div>
+
+  <script>
+    // IMPORTANTE: Pega la URL de Apps Script que termina en /exec (NO la de script.googleusercontent.com)
+    const API_URL = 'https://script.google.com/macros/s/AKfycbx8nmPfqasUN276H9gAGlzUOLli6jlCl4wiqRHbOSrnGxCzYOYb7AnhhOTGVhoB7HByoA/exec';
+
+    const inputId = document.getElementById('empId');
+    const inputPin = document.getElementById('empPin');
+    const inputNota = document.getElementById('empNota');
+    const statusBox = document.getElementById('statusBox');
+    const botones = [
+      document.getElementById('btnEntrada'),
+      document.getElementById('btnSalida'),
+      document.getElementById('btnVisita')
+    ];
+
+    inputId.value = localStorage.getItem('checador_emp_id') || '';
+    let deviceId = localStorage.getItem('checador_device_id');
+    if (!deviceId) {
+      deviceId = 'DEV-' + Math.random().toString(36).substring(2, 10).toUpperCase();
+      localStorage.setItem('checador_device_id', deviceId);
+    }
+    document.getElementById('devTag').textContent = 'Dispositivo: ' + deviceId;
+
+    // Permitir solo dígitos en el campo PIN
+    inputPin.addEventListener('input', function () {
+      this.value = this.value.replace(/\D/g, '').slice(0, 4);
+    });
+
+    function esc(texto) {
+      const div = document.createElement('div');
+      div.textContent = texto == null ? '' : String(texto);
+      return div.innerHTML;
+    }
+
+    function mostrarEstado(clase, html) {
+      statusBox.className = 'status ' + clase;
+      statusBox.innerHTML = html;
+    }
+
+    function toggleBotones(bloqueado) {
+      botones.forEach(function (btn) { btn.disabled = bloqueado; });
+    }
+
+    function checar(tipo) {
+      if (!API_URL || API_URL.includes('PEGA_AQUI') || API_URL.includes('googleusercontent.com')) {
+        mostrarEstado('err', 'Configura en index.html la URL correcta de Apps Script (la que termina en /exec).');
+        return;
+      }
+
+      const idEmpleado = inputId.value.trim().toUpperCase();
+      const pin = inputPin.value.trim();
+      const nota = inputNota.value.trim();
+
+      if (!idEmpleado) {
+        mostrarEstado('err', 'Escribe tu ID de empleado antes de registrar.');
+        inputId.focus();
+        return;
+      }
+      if (!/^\d{4}$/.test(pin)) {
+        mostrarEstado('err', 'Ingresa tu PIN numérico de 4 dígitos.');
+        inputPin.focus();
+        return;
+      }
+      if (tipo === 'VISITA' && !nota) {
+        mostrarEstado('err', 'Para registrar una Visita en Ruta, escribe primero el lugar, obra o cliente.');
+        inputNota.focus();
+        return;
+      }
+      if (!navigator.geolocation) {
+        mostrarEstado('err', 'Tu navegador no soporta geolocalización.');
+        return;
+      }
+
+      localStorage.setItem('checador_emp_id', idEmpleado);
+      toggleBotones(true);
+      mostrarEstado('info', 'Obteniendo señal GPS exacta... no cierres esta pantalla.');
+
+      navigator.geolocation.getCurrentPosition(
+        async function (pos) {
+          const payload = {
+            idEmpleado: idEmpleado,
+            pin: pin,
+            tipo: tipo,
+            nota: nota,
+            lat: pos.coords.latitude,
+            lng: pos.coords.longitude,
+            precision: pos.coords.accuracy,
+            deviceId: deviceId
+          };
+
+          mostrarEstado('info', 'Validando PIN, ubicación y guardando en servidor...');
+
+          try {
+            const resp = await fetch(API_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(payload)
+            });
+
+            const res = await resp.json();
+            toggleBotones(false);
+
+            if (!res.ok) {
+              mostrarEstado('err', 'No se registró: ' + esc(res.error || 'Error desconocido.'));
+              return;
+            }
+
+            // Limpiar PIN y nota tras registro exitoso
+            inputPin.value = '';
+            inputNota.value = '';
+
+            const esAlerta = (
+              res.estatusHorario === 'RETARDO' ||
+              res.estatusHorario === 'SALIDA_ANTICIPADA' ||
+              res.alertaGps !== 'OK'
+            );
+            const clase = esAlerta ? 'warn' : 'ok';
+
+            let detalle =
+              '<strong>' + esc(res.tipo) + ' registrada — ' + esc(res.hora) + '</strong><br>' +
+              'Empleado: ' + esc(res.nombre) + ' (' + esc(res.zona) + ')<br>' +
+              'Estatus: <strong>' + esc(res.estatusHorario) + '</strong><br>';
+
+            if (res.tipo === 'SALIDA') {
+              detalle += 'Horas de jornada: <strong>' + esc(res.horasJornada) + '</strong><br>';
+            }
+
+            detalle += 'Ubicación: ' + esc(res.direccion);
+
+            if (res.alertaGps && res.alertaGps !== 'OK') {
+              detalle += '<br>Nota GPS: ' + esc(res.alertaGps);
+            }
+
+            mostrarEstado(clase, detalle);
+          } catch (error) {
+            toggleBotones(false);
+            mostrarEstado('err', 'Error de conexión con el servidor. Verifica tu señal e intenta otra vez.');
+          }
+        },
+        function (err) {
+          toggleBotones(false);
+          let msg = 'No se pudo obtener tu ubicación.';
+          if (err.code === 1) msg = 'Permiso de ubicación denegado. Activa el GPS y permite ubicación en el navegador.';
+          if (err.code === 2) msg = 'Señal GPS no disponible. Sal a un área más abierta e intenta de nuevo.';
+          if (err.code === 3) msg = 'Tiempo agotado esperando señal GPS. Intenta nuevamente.';
+          mostrarEstado('err', msg);
+        },
+        { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+      );
+    }
+  </script>
+</body>
+</html>
