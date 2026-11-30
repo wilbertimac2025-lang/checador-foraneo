@@ -1,0 +1,19 @@
+{
+  "name": "Control de Asistencia",
+  "short_name": "Checador",
+  "description": "Registro de asistencia foránea por GPS y hora oficial",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f1f5f9",
+  "theme_color": "#0f2a4a",
+  "icons": [
+    {
+      "src": "./icono.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
