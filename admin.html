@@ -490,7 +490,6 @@
   </div>
 
   <script>
-    // IMPORTANTE: Pega exactamente la misma URL /exec que usaste en index.html
     const API_URL = 'https://script.google.com/macros/s/AKfycbx8nmPfqasUN276H9gAGlzUOLli6jlCl4wiqRHbOSrnGxCzYOYb7AnhhOTGVhoB7HByoA/exec';
 
     let adminKeyActual = sessionStorage.getItem('checador_admin_key') || '';
@@ -567,7 +566,7 @@
         loginErr.style.display = 'block';
         return;
       }
-      if (!API_URL || API_URL.includes('https://script.google.com/macros/s/AKfycbx8nmPfqasUN276H9gAGlzUOLli6jlCl4wiqRHbOSrnGxCzYOYb7AnhhOTGVhoB7HByoA/exec')) {
+      if (!API_URL || API_URL.includes('PEGA_AQUI')) {
         loginErr.textContent = 'Falta configurar tu URL /exec en admin.html.';
         loginErr.style.display = 'block';
         return;
