@@ -81,7 +81,7 @@
       display: grid;
       grid-template-columns: 1.35fr 1fr;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 8px;
     }
     .field { margin-bottom: 14px; }
     .row-2 .field { margin-bottom: 0; }
@@ -94,7 +94,7 @@
       text-transform: uppercase;
       letter-spacing: 0.3px;
     }
-    input {
+    input[type="text"], input[type="password"] {
       width: 100%;
       padding: 13px 12px;
       font-size: 16px;
@@ -110,6 +110,16 @@
     }
     #empId { text-transform: uppercase; }
     #empPin { text-align: center; letter-spacing: 4px; font-weight: 700; }
+    .remember-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0 0 14px;
+      font-size: 12px;
+      color: #64748b;
+    }
+    .remember-row input { width: 15px; height: 15px; accent-color: #0f2a4a; margin: 0; }
+    .remember-row label { margin: 0; text-transform: none; font-weight: 600; color: #64748b; font-size: 12px; cursor: pointer; }
     .btn-group {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -165,7 +175,7 @@
     <div class="content">
       <div class="brand-header">
         <img src="./logo.png" alt="Logo corporativo" class="brand-logo" onerror="this.style.display='none'" />
-        <span class="badge">PERSONAL FORÁNEO</span>
+        <span class="badge">SUCURSALES Y FORÁNEOS</span>
         <h1>Control de Asistencia</h1>
         <p class="sub">GPS en tiempo real y hora oficial del servidor</p>
       </div>
@@ -173,7 +183,7 @@
       <div class="row-2">
         <div class="field">
           <label for="empId">ID Empleado</label>
-          <input type="text" id="empId" placeholder="EMP01" autocomplete="username" />
+          <input type="text" id="empId" placeholder="OBR01" autocomplete="off" />
         </div>
         <div class="field">
           <label for="empPin">PIN (4 dígitos)</label>
@@ -181,9 +191,14 @@
         </div>
       </div>
 
+      <div class="remember-row">
+        <input type="checkbox" id="chkRecordar" />
+        <label for="chkRecordar">Recordar mi ID (marcar solo en celular personal)</label>
+      </div>
+
       <div class="field">
         <label for="empNota">Lugar, Obra o Cliente</label>
-        <input type="text" id="empNota" placeholder="Ej. Obra Norte / Visita cliente (obligatorio en Visita)" maxlength="120" />
+        <input type="text" id="empNota" placeholder="Opcional en Entrada/Salida · Obligatorio en Visita" maxlength="120" />
       </div>
 
       <div class="btn-group">
@@ -198,12 +213,12 @@
   </div>
 
   <script>
-    // IMPORTANTE: Pega la URL de Apps Script que termina en /exec (NO la de script.googleusercontent.com)
     const API_URL = 'https://script.google.com/macros/s/AKfycbx8nmPfqasUN276H9gAGlzUOLli6jlCl4wiqRHbOSrnGxCzYOYb7AnhhOTGVhoB7HByoA/exec';
 
     const inputId = document.getElementById('empId');
     const inputPin = document.getElementById('empPin');
     const inputNota = document.getElementById('empNota');
+    const chkRecordar = document.getElementById('chkRecordar');
     const statusBox = document.getElementById('statusBox');
     const botones = [
       document.getElementById('btnEntrada'),
@@ -211,7 +226,23 @@
       document.getElementById('btnVisita')
     ];
 
-    inputId.value = localStorage.getItem('checador_emp_id') || '';
+    if (localStorage.getItem('checador_recordar') === '1') {
+      chkRecordar.checked = true;
+      inputId.value = localStorage.getItem('checador_emp_id') || '';
+    }
+
+    chkRecordar.addEventListener('change', function () {
+      if (this.checked) {
+        localStorage.setItem('checador_recordar', '1');
+        if (inputId.value.trim()) {
+          localStorage.setItem('checador_emp_id', inputId.value.trim().toUpperCase());
+        }
+      } else {
+        localStorage.removeItem('checador_recordar');
+        localStorage.removeItem('checador_emp_id');
+      }
+    });
+
     let deviceId = localStorage.getItem('checador_device_id');
     if (!deviceId) {
       deviceId = 'DEV-' + Math.random().toString(36).substring(2, 10).toUpperCase();
@@ -219,7 +250,6 @@
     }
     document.getElementById('devTag').textContent = 'Dispositivo: ' + deviceId;
 
-    // Permitir solo dígitos en el campo PIN
     inputPin.addEventListener('input', function () {
       this.value = this.value.replace(/\D/g, '').slice(0, 4);
     });
@@ -240,11 +270,6 @@
     }
 
     function checar(tipo) {
-      if (!API_URL || API_URL.includes('PEGA_AQUI') || API_URL.includes('googleusercontent.com')) {
-        mostrarEstado('err', 'Configura en index.html la URL correcta de Apps Script (la que termina en /exec).');
-        return;
-      }
-
       const idEmpleado = inputId.value.trim().toUpperCase();
       const pin = inputPin.value.trim();
       const nota = inputNota.value.trim();
@@ -269,7 +294,10 @@
         return;
       }
 
-      localStorage.setItem('checador_emp_id', idEmpleado);
+      if (chkRecordar.checked) {
+        localStorage.setItem('checador_emp_id', idEmpleado);
+      }
+
       toggleBotones(true);
       mostrarEstado('info', 'Obteniendo señal GPS exacta... no cierres esta pantalla.');
 
@@ -303,7 +331,7 @@
               return;
             }
 
-            // Limpiar PIN y nota tras registro exitoso
+            if (!chkRecordar.checked) inputId.value = '';
             inputPin.value = '';
             inputNota.value = '';
 
