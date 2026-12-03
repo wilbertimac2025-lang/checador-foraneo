@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Dashboard Semanal de Asistencia</title>
+  <title>Dashboard de Asistencia — RH</title>
   <link rel="icon" type="image/png" href="./icono.png" />
 
   <style>
@@ -28,7 +28,7 @@
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { margin: 0; background: var(--fondo); color: var(--texto); min-height: 100vh; }
 
-    /* Pantalla de acceso */
+    /* Acceso */
     .login-wrap {
       min-height: 100vh;
       display: flex;
@@ -72,7 +72,7 @@
       display: none;
     }
 
-    /* Estructura principal */
+    /* Layout principal */
     .app { display: none; max-width: 1380px; margin: 0 auto; padding: 20px; position: relative; }
     .watermark-bg {
       position: fixed;
@@ -130,8 +130,18 @@
     .btn-ghost { background: rgba(255,255,255,0.14); color: #ffffff; border: 1px solid rgba(255,255,255,0.28); }
     .btn-pill { background: #e2e8f0; color: #334155; padding: 7px 12px; font-size: 12px; }
     .btn-pill.active { background: var(--azul); color: #ffffff; }
+    .btn-mini {
+      background: #eef2ff;
+      color: var(--azul);
+      border: 1px solid #cbd5e1;
+      padding: 5px 9px;
+      font-size: 11.5px;
+      border-radius: 7px;
+      white-space: nowrap;
+    }
+    .btn-mini:hover { background: var(--azul); color: #ffffff; border-color: var(--azul); }
 
-    /* Barra de filtros */
+    /* Paneles */
     .panel {
       background: var(--tarjeta);
       border-radius: 14px;
@@ -140,6 +150,7 @@
       box-shadow: 0 2px 10px rgba(15, 42, 74, 0.04);
       margin-bottom: 18px;
     }
+    .panel-highlight { border-top: 4px solid var(--dorado); }
     .quick-weeks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
     .quick-weeks span { font-size: 12px; font-weight: 700; color: var(--sub); text-transform: uppercase; margin-right: 4px; }
     .filters-grid {
@@ -168,7 +179,19 @@
     }
     .f-group input:focus, .f-group select:focus { border-color: var(--azul); }
 
-    /* Tarjetas KPI */
+    /* Barra de pestañas internas */
+    .sub-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .stats-inline { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    /* KPIs */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -191,7 +214,7 @@
     .kpi-val { font-size: 27px; font-weight: 800; color: var(--azul); margin: 6px 0 4px; }
     .kpi-sub { font-size: 12px; color: var(--sub); }
 
-    /* Alerta anti-trampa */
+    /* Semáforo auditoría */
     .audit-box {
       border-radius: 14px;
       padding: 14px 18px;
@@ -201,12 +224,13 @@
       display: none;
     }
     .audit-box.warn { background: var(--rojo-bg); border: 1px solid #fca5a5; color: #991b1b; display: block; }
+    .audit-box.info-box { background: #eff6ff; border: 1px solid #93c5fd; color: #1e3a8a; display: block; }
     .audit-box.clean { background: var(--verde-bg); border: 1px solid #6ee7b7; color: #065f46; display: block; }
     .audit-box ul { margin: 6px 0 0 18px; padding: 0; }
 
-    /* Gráfica diaria CSS */
+    /* Gráfica diaria */
     .section-title {
-      margin: 0 0 14px;
+      margin: 0 0 12px;
       font-size: 15px;
       font-weight: 800;
       color: var(--azul);
@@ -248,7 +272,7 @@
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th {
       text-align: left;
-      padding: 11px 10px;
+      padding: 10px;
       background: #f8fafc;
       color: var(--azul);
       font-size: 11.5px;
@@ -257,8 +281,10 @@
       border-bottom: 2px solid var(--borde);
       white-space: nowrap;
     }
-    td { padding: 10px; border-bottom: 1px solid var(--borde); vertical-align: middle; }
+    td { padding: 9px 10px; border-bottom: 1px solid var(--borde); vertical-align: middle; }
     tr:hover td { background: #f8fafc; }
+    tr.row-omision td { background: #fff8f8; }
+    tr.row-omision:hover td { background: #fef2f2; }
 
     .badge {
       display: inline-block;
@@ -275,7 +301,7 @@
     .b-gold { background: var(--dorado-suave); color: #854d0e; }
     .b-gray { background: #f1f5f9; color: #475569; }
 
-    .mini-bar-bg { width: 80px; height: 7px; background: #e2e8f0; border-radius: 99px; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 6px; }
+    .mini-bar-bg { width: 74px; height: 7px; background: #e2e8f0; border-radius: 99px; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 6px; }
     .mini-bar-fill { height: 100%; border-radius: 99px; }
 
     .map-link {
@@ -290,7 +316,7 @@
     }
     .map-link:hover { background: var(--azul); color: #ffffff; border-color: var(--azul); }
 
-    .empty-msg { text-align: center; padding: 28px; color: var(--sub); font-size: 14px; }
+    .empty-msg { text-align: center; padding: 22px; color: var(--sub); font-size: 13.5px; }
     .loading-bar { text-align: center; padding: 12px; font-weight: 700; color: var(--azul); display: none; }
 
     @media (max-width: 700px) {
@@ -313,8 +339,8 @@
   <div class="login-wrap" id="loginWrap">
     <div class="login-card">
       <img src="./logo.png" alt="Logo" class="logo" onerror="this.style.display='none'" />
-      <h1>Dashboard Semanal</h1>
-      <p>Panel de auditoría y control de asistencia foránea</p>
+      <h1>Dashboard de Asistencia RH</h1>
+      <p>Control diario, detección automática de omisiones y reporte semanal</p>
       <input type="password" id="adminKeyInput" placeholder="Clave de administrador" autocomplete="current-password" />
       <button class="btn-primary" id="btnEntrar" onclick="iniciarSesion()">Ingresar al Tablero</button>
       <div class="login-err" id="loginErr"></div>
@@ -329,18 +355,19 @@
       <div class="brand">
         <img src="./logo.png" alt="Logo" onerror="this.style.display='none'" />
         <div>
-          <h1>Reporte Semanal de Asistencia</h1>
+          <h1>Control de Asistencia y Omisiones — RH</h1>
           <small id="subPeriodo">Cargando periodo...</small>
         </div>
       </div>
       <div class="top-actions no-print">
-        <button class="btn-gold" onclick="exportarCSV()">Descargar Excel (CSV)</button>
+        <button class="btn-gold" onclick="exportarOmisionesCSV()">Exportar Omisiones (CSV)</button>
+        <button class="btn-white" onclick="exportarCSV()">Bitácora Completa (CSV)</button>
         <button class="btn-white" onclick="window.print()">Imprimir / PDF</button>
         <button class="btn-ghost" onclick="cerrarSesion()">Salir</button>
       </div>
     </header>
 
-    <!-- FILTROS -->
+    <!-- FILTROS GENERALES -->
     <section class="panel no-print">
       <div class="quick-weeks">
         <span>Corte rápido:</span>
@@ -364,15 +391,15 @@
           </select>
         </div>
         <div class="f-group">
-          <label for="fZona">Zona / Ruta</label>
+          <label for="fZona">Sucursal / Zona</label>
           <select id="fZona" onchange="renderizarTodo()">
-            <option value="TODAS">Todas las zonas</option>
+            <option value="TODAS">Todas las sucursales y zonas</option>
           </select>
         </div>
         <div class="f-group">
-          <label for="fTipo">Tipo de registro</label>
+          <label for="fTipo">Bitácora (filtro)</label>
           <select id="fTipo" onchange="renderizarTodo()">
-            <option value="TODOS">Todos</option>
+            <option value="TODOS">Todos los registros</option>
             <option value="ENTRADA">Solo Entradas</option>
             <option value="SALIDA">Solo Salidas</option>
             <option value="VISITA">Solo Visitas</option>
@@ -387,36 +414,100 @@
 
     <div class="loading-bar" id="loadingBar">Consultando registros en Google Sheets...</div>
 
-    <!-- KPIS -->
+    <!-- 1. CONTROL DEL DÍA DE HOY (AUTOMÁTICO PARA RH) -->
+    <section class="panel panel-highlight">
+      <div class="section-title">
+        <span id="tituloHoy">Control del Día de Hoy</span>
+        <div class="stats-inline" id="statsHoy"></div>
+      </div>
+      <div class="sub-toolbar no-print">
+        <div class="pill-group" id="tabsHoy">
+          <button class="btn-pill active" onclick="cambiarFiltroHoy('FALTANTES', this)">Solo quienes no checaron</button>
+          <button class="btn-pill" onclick="cambiarFiltroHoy('SIN_ENTRADA', this)">Sin Entrada</button>
+          <button class="btn-pill" onclick="cambiarFiltroHoy('SIN_SALIDA', this)">Sin Salida</button>
+          <button class="btn-pill" onclick="cambiarFiltroHoy('TODOS', this)">Ver todos los de hoy</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Trabajador</th>
+              <th>Sucursal / Zona</th>
+              <th>Horario Prog.</th>
+              <th>Entrada</th>
+              <th>Salida</th>
+              <th>Estado del Día</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyHoy"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. REGISTRO DÍA POR DÍA Y OMISIONES AUTOMÁTICAS DEL PERIODO -->
+    <section class="panel" id="secDiario">
+      <div class="section-title">
+        <span>Registro Individual y Omisiones del Periodo (Entrada / Salida)</span>
+        <small style="color:var(--sub); font-weight:600;" id="lblOmisionesCount"></small>
+      </div>
+      <div class="sub-toolbar no-print">
+        <div class="pill-group" id="tabsDiario">
+          <button class="btn-pill active" id="tabSoloOmisiones" onclick="cambiarModoDiario('OMISIONES', this)">Solo días que NO checó</button>
+          <button class="btn-pill" id="tabTodosDias" onclick="cambiarModoDiario('TODOS', this)">Ver todos los días (Registro completo)</button>
+        </div>
+        <button class="btn-mini" onclick="exportarOmisionesCSV()">Descargar esta tabla en Excel (CSV)</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Día</th>
+              <th>Trabajador</th>
+              <th>Sucursal / Zona</th>
+              <th>Entrada</th>
+              <th>Salida</th>
+              <th>Horas</th>
+              <th>Diagnóstico Automático</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyDiario"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- KPIS DEL PERIODO -->
     <section class="kpi-grid">
       <div class="kpi">
-        <div class="kpi-label">Entradas Registradas</div>
+        <div class="kpi-label">Entradas del Periodo</div>
         <div class="kpi-val" id="kEntradas">0</div>
-        <div class="kpi-sub" id="kEntradasSub">0 empleados activos en periodo</div>
+        <div class="kpi-sub" id="kEntradasSub">0 empleados activos</div>
       </div>
       <div class="kpi green">
         <div class="kpi-label">Índice de Puntualidad</div>
         <div class="kpi-val" id="kPuntualidad">0%</div>
         <div class="kpi-sub" id="kPuntualidadSub">0 a tiempo · 0 retardos</div>
       </div>
-      <div class="kpi amber">
-        <div class="kpi-label">Cierre de Jornada</div>
-        <div class="kpi-val" id="kSalidasAnt">0</div>
-        <div class="kpi-sub" id="kSalidasSub">Salidas anticipadas · 0 tiempo extra</div>
+      <div class="kpi red">
+        <div class="kpi-label">Días con Omisión</div>
+        <div class="kpi-val" id="kOmisiones">0</div>
+        <div class="kpi-sub" id="kOmisionesSub">0 sin entrada · 0 sin salida</div>
       </div>
       <div class="kpi gold">
         <div class="kpi-label">Horas Trabajadas</div>
         <div class="kpi-val" id="kHoras">0h 00m</div>
-        <div class="kpi-sub" id="kHorasSub">Prom. 0h/jornada · 0 visitas en ruta</div>
+        <div class="kpi-sub" id="kHorasSub">Prom. 0h/jornada · 0 visitas</div>
       </div>
-      <div class="kpi red">
-        <div class="kpi-label">Alertas de Auditoría</div>
-        <div class="kpi-val" id="kAlertas">0</div>
-        <div class="kpi-sub" id="kAlertasSub">GPS sospechoso o cel. compartido</div>
+      <div class="kpi amber">
+        <div class="kpi-label">Salidas Anticipadas</div>
+        <div class="kpi-val" id="kSalidasAnt">0</div>
+        <div class="kpi-sub" id="kSalidasSub">0% de salidas · 0 tiempo extra</div>
       </div>
     </section>
 
-    <!-- SEMÁFORO ANTI-TRAMPA -->
+    <!-- SEMÁFORO DE AUDITORÍA -->
     <section class="audit-box" id="auditBox"></section>
 
     <!-- GRÁFICA SEMANAL -->
@@ -435,7 +526,7 @@
     <!-- RESUMEN POR EMPLEADO -->
     <section class="panel">
       <div class="section-title">
-        <span>Resumen Semanal por Trabajador</span>
+        <span>Resumen del Periodo por Trabajador</span>
         <small style="color:var(--sub); font-weight:600;" id="lblResumenCount"></small>
       </div>
       <div class="table-wrap">
@@ -444,15 +535,15 @@
             <tr>
               <th>ID</th>
               <th>Trabajador</th>
-              <th>Zona / Ruta</th>
+              <th>Sucursal / Zona</th>
               <th>Entradas</th>
-              <th>A Tiempo</th>
               <th>Retardos</th>
               <th>Puntualidad</th>
+              <th>Sin Entrada</th>
+              <th>Sin Salida</th>
               <th>Sal. Antic.</th>
-              <th>T. Extra</th>
-              <th>Visitas</th>
               <th>Horas Totales</th>
+              <th class="no-print">Expediente</th>
             </tr>
           </thead>
           <tbody id="tbodyResumen"></tbody>
@@ -463,7 +554,7 @@
     <!-- BITÁCORA DETALLADA -->
     <section class="panel">
       <div class="section-title">
-        <span>Bitácora Detallada con Ubicación</span>
+        <span>Bitácora Detallada con Ubicación GPS</span>
         <small style="color:var(--sub); font-weight:600;" id="lblDetalleCount"></small>
       </div>
       <div class="table-wrap">
@@ -479,7 +570,6 @@
               <th>Horario</th>
               <th>Jornada</th>
               <th>GPS</th>
-              <th>Dispositivo</th>
               <th class="no-print">Mapa</th>
             </tr>
           </thead>
@@ -493,7 +583,10 @@
     const API_URL = 'https://script.google.com/macros/s/AKfycbx8nmPfqasUN276H9gAGlzUOLli6jlCl4wiqRHbOSrnGxCzYOYb7AnhhOTGVhoB7HByoA/exec';
 
     let adminKeyActual = sessionStorage.getItem('checador_admin_key') || '';
-    let datosCrudos = { empleados: [], registros: [], generadoEn: '' };
+    let datosCrudos = { empleados: [], registros: [], registrosHoy: [], hoy: '', horaActual: '00:00:00', diaSemanaHoy: 1, generadoEn: '' };
+    let filtroHoy = 'FALTANTES';
+    let modoDiario = 'OMISIONES';
+    let matrizDiariaActual = [];
 
     const loginWrap = document.getElementById('loginWrap');
     const appMain = document.getElementById('appMain');
@@ -510,14 +603,72 @@
         String(dt.getDate()).padStart(2, '0');
     }
 
-    function marcarBotonRapido(btn) {
-      document.querySelectorAll('.btn-pill').forEach(function (b) { b.classList.remove('active'); });
+    function parseISO(iso) {
+      const p = String(iso || '').split('-');
+      if (p.length !== 3) return null;
+      return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    }
+
+    function nombreDiaCorto(jsDay) {
+      return ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'][jsDay] || '';
+    }
+
+    function horaAMinutos(txt) {
+      const s = String(txt || '').trim();
+      if (!s.includes(':')) return null;
+      const p = s.split(':');
+      const h = Number(p[0]);
+      const m = Number(p[1]) || 0;
+      if (isNaN(h) || isNaN(m)) return null;
+      return (h * 60) + m;
+    }
+
+    function esDescansoTxt(val) {
+      const t = String(val || '').trim().toUpperCase();
+      return t === '' || t === 'DESCANSO' || t === 'N/A' || t === '-';
+    }
+
+    function obtenerHorarioDia(emp, jsDay) {
+      // jsDay: 0=Dom, 1=Lun .. 6=Sáb
+      if (jsDay === 0) return { descanso: true, entrada: '', salida: '' };
+      if (jsDay === 6) {
+        const desc = esDescansoTxt(emp.entradaSab) || esDescansoTxt(emp.salidaSab);
+        return { descanso: desc, entrada: emp.entradaSab, salida: emp.salidaSab };
+      }
+      const desc = esDescansoTxt(emp.entradaLV) || esDescansoTxt(emp.salidaLV);
+      return { descanso: desc, entrada: emp.entradaLV, salida: emp.salidaLV };
+    }
+
+    function marcarGrupoPills(contenedorId, btn) {
+      document.querySelectorAll('#' + contenedorId + ' .btn-pill').forEach(function (b) {
+        b.classList.remove('active');
+      });
       if (btn) btn.classList.add('active');
+    }
+
+    function cambiarFiltroHoy(nuevo, btn) {
+      filtroHoy = nuevo;
+      marcarGrupoPills('tabsHoy', btn);
+      renderizarControlHoy();
+    }
+
+    function cambiarModoDiario(nuevo, btn) {
+      modoDiario = nuevo;
+      marcarGrupoPills('tabsDiario', btn);
+      renderizarTablaDiaria();
+    }
+
+    function verExpedienteEmpleado(empId) {
+      document.getElementById('fEmpleado').value = empId;
+      modoDiario = 'TODOS';
+      marcarGrupoPills('tabsDiario', document.getElementById('tabTodosDias'));
+      renderizarTodo();
+      document.getElementById('secDiario').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function fijarFechasSemana(offsetSemanas) {
       const hoy = new Date();
-      const dia = hoy.getDay(); // 0=Dom, 1=Lun ... 6=Sáb
+      const dia = hoy.getDay();
       const diffLunes = (dia === 0 ? -6 : 1 - dia) + (offsetSemanas * 7);
       const lunes = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + diffLunes);
       const domingo = new Date(lunes.getFullYear(), lunes.getMonth(), lunes.getDate() + 6);
@@ -526,13 +677,15 @@
     }
 
     function seleccionarSemana(offset, btn) {
-      marcarBotonRapido(btn);
+      document.querySelectorAll('.quick-weeks .btn-pill').forEach(function (b) { b.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
       fijarFechasSemana(offset);
       cargarDatos();
     }
 
     function seleccionarUltimosDias(dias, btn) {
-      marcarBotonRapido(btn);
+      document.querySelectorAll('.quick-weeks .btn-pill').forEach(function (b) { b.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
       const hoy = new Date();
       const inicio = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() - dias);
       document.getElementById('fInicio').value = toISO(inicio);
@@ -563,11 +716,6 @@
       const clave = adminKeyInput.value.trim();
       if (!clave) {
         loginErr.textContent = 'Escribe la clave de administrador.';
-        loginErr.style.display = 'block';
-        return;
-      }
-      if (!API_URL || API_URL.includes('PEGA_AQUI')) {
-        loginErr.textContent = 'Falta configurar tu URL /exec en admin.html.';
         loginErr.style.display = 'block';
         return;
       }
@@ -640,7 +788,7 @@
         return true;
       } catch (err) {
         if (desdeLogin) {
-          loginErr.textContent = 'Error de conexión con Google Apps Script. Verifica tu URL /exec.';
+          loginErr.textContent = 'Error de conexión con Google Apps Script.';
           loginErr.style.display = 'block';
         } else {
           alert('Error de conexión al consultar Google Sheets.');
@@ -661,11 +809,11 @@
       const mapaEmp = {};
       const zonas = new Set();
 
-      datosCrudos.empleados.forEach(function (e) {
+      (datosCrudos.empleados || []).forEach(function (e) {
         mapaEmp[e.id] = e.nombre;
         if (e.zona) zonas.add(e.zona);
       });
-      datosCrudos.registros.forEach(function (r) {
+      (datosCrudos.registros || []).forEach(function (r) {
         if (!mapaEmp[r.idEmpleado]) mapaEmp[r.idEmpleado] = r.nombre;
         if (r.zona) zonas.add(r.zona);
       });
@@ -678,7 +826,7 @@
         selEmp.appendChild(opt);
       });
 
-      selZona.innerHTML = '<option value="TODAS">Todas las zonas</option>';
+      selZona.innerHTML = '<option value="TODAS">Todas las sucursales y zonas</option>';
       Array.from(zonas).sort().forEach(function (z) {
         const opt = document.createElement('option');
         opt.value = z;
@@ -690,12 +838,267 @@
       if (Array.from(selZona.options).some(function (o) { return o.value === prevZona; })) selZona.value = prevZona;
     }
 
+    function obtenerEmpleadosActivosFiltrados() {
+      const fEmp = document.getElementById('fEmpleado').value;
+      const fZona = document.getElementById('fZona').value;
+      return (datosCrudos.empleados || []).filter(function (e) {
+        if (e.activo !== 'SI') return false;
+        if (fEmp !== 'TODOS' && e.id !== fEmp) return false;
+        if (fZona !== 'TODAS' && e.zona !== fZona) return false;
+        return true;
+      });
+    }
+
+    function evaluarDiaEmpleado(emp, fechaIso, jsDay, entradaReg, salidaReg, esHoy, horaActualMin) {
+      const hor = obtenerHorarioDia(emp, jsDay);
+      const entProgMin = horaAMinutos(hor.entrada);
+      const salProgMin = horaAMinutos(hor.salida);
+
+      const tieneEnt = !!entradaReg;
+      const tieneSal = !!salidaReg;
+
+      let faltaEntrada = false;
+      let faltaSalida = false;
+      let diagnostico = 'COMPLETO';
+      let severidad = 'ok'; // ok | warn | err | info
+
+      if (!tieneEnt && !tieneSal) {
+        if (esHoy && entProgMin !== null && horaActualMin < entProgMin) {
+          diagnostico = 'POR INICIAR TURNO';
+          severidad = 'info';
+        } else {
+          faltaEntrada = true;
+          faltaSalida = !esHoy || (salProgMin !== null && horaActualMin > salProgMin);
+          diagnostico = faltaSalida ? 'NO CHECÓ ENTRADA NI SALIDA' : 'NO CHECÓ ENTRADA';
+          severidad = 'err';
+        }
+      } else if (tieneEnt && !tieneSal) {
+        if (esHoy && (salProgMin === null || horaActualMin <= salProgMin)) {
+          diagnostico = 'EN TURNO (SALIDA PENDIENTE)';
+          severidad = 'info';
+        } else {
+          faltaSalida = true;
+          diagnostico = 'NO CHECÓ SALIDA';
+          severidad = 'err';
+        }
+      } else if (!tieneEnt && tieneSal) {
+        faltaEntrada = true;
+        diagnostico = 'NO CHECÓ ENTRADA';
+        severidad = 'err';
+      } else {
+        diagnostico = (entradaReg.estatusHorario === 'RETARDO' || salidaReg.estatusHorario === 'SALIDA_ANTICIPADA')
+          ? 'COMPLETO CON INCIDENCIA'
+          : 'JORNADA COMPLETA';
+        severidad = diagnostico === 'JORNADA COMPLETA' ? 'ok' : 'warn';
+      }
+
+      return {
+        fecha: fechaIso,
+        dia: nombreDiaCorto(jsDay),
+        id: emp.id,
+        nombre: emp.nombre,
+        zona: emp.zona,
+        horarioProg: hor.descanso ? 'Descanso' : ((hor.entrada || '-') + ' - ' + (hor.salida || '-')),
+        entradaReg: entradaReg,
+        salidaReg: salidaReg,
+        horas: salidaReg ? salidaReg.horasJornada : '-',
+        faltaEntrada: faltaEntrada,
+        faltaSalida: faltaSalida,
+        esOmision: faltaEntrada || faltaSalida,
+        diagnostico: diagnostico,
+        severidad: severidad
+      };
+    }
+
+    // ==================== 1. CONTROL DE HOY ====================
+    function renderizarControlHoy() {
+      const hoyIso = datosCrudos.hoy || toISO(new Date());
+      const dtHoy = parseISO(hoyIso) || new Date();
+      const jsDayHoy = dtHoy.getDay();
+      const horaActualMin = horaAMinutos(datosCrudos.horaActual) || 0;
+
+      document.getElementById('tituloHoy').textContent =
+        'Control del Día de Hoy — ' + nombreDiaCorto(jsDayHoy) + ' ' + hoyIso + ' (Corte: ' + (datosCrudos.horaActual || '').slice(0, 5) + ' hrs)';
+
+      const mapaHoy = {};
+      (datosCrudos.registrosHoy || []).forEach(function (r) {
+        if (!mapaHoy[r.idEmpleado]) mapaHoy[r.idEmpleado] = { entrada: null, salida: null };
+        if (r.tipo === 'ENTRADA' && !mapaHoy[r.idEmpleado].entrada) mapaHoy[r.idEmpleado].entrada = r;
+        if (r.tipo === 'SALIDA') mapaHoy[r.idEmpleado].salida = r;
+      });
+
+      const emps = obtenerEmpleadosActivosFiltrados();
+      const filasHoy = [];
+      let enDescanso = 0;
+
+      emps.forEach(function (emp) {
+        const hor = obtenerHorarioDia(emp, jsDayHoy);
+        const regsEmp = mapaHoy[emp.id] || { entrada: null, salida: null };
+        if (hor.descanso && !regsEmp.entrada && !regsEmp.salida) {
+          enDescanso++;
+          return;
+        }
+        filasHoy.push(evaluarDiaEmpleado(emp, hoyIso, jsDayHoy, regsEmp.entrada, regsEmp.salida, true, horaActualMin));
+      });
+
+      const totalProg = filasHoy.length;
+      const conEnt = filasHoy.filter(function (f) { return !!f.entradaReg; }).length;
+      const sinEnt = filasHoy.filter(function (f) { return f.faltaEntrada; }).length;
+      const sinSal = filasHoy.filter(function (f) { return f.faltaSalida; }).length;
+      const pctAsist = totalProg > 0 ? Math.round((conEnt / totalProg) * 100) : 100;
+
+      document.getElementById('statsHoy').innerHTML =
+        '<span class="badge ' + (pctAsist >= 90 ? 'b-ok' : (pctAsist >= 75 ? 'b-warn' : 'b-err')) + '">Asistencia hoy: ' + pctAsist + '% (' + conEnt + '/' + totalProg + ')</span>' +
+        '<span class="badge ' + (sinEnt > 0 ? 'b-err' : 'b-ok') + '">Sin entrada: ' + sinEnt + '</span>' +
+        '<span class="badge ' + (sinSal > 0 ? 'b-err' : 'b-gray') + '">Sin salida: ' + sinSal + '</span>' +
+        (enDescanso > 0 ? '<span class="badge b-gray">Descanso: ' + enDescanso + '</span>' : '');
+
+      const visibles = filasHoy.filter(function (f) {
+        if (filtroHoy === 'FALTANTES') return f.esOmision;
+        if (filtroHoy === 'SIN_ENTRADA') return f.faltaEntrada;
+        if (filtroHoy === 'SIN_SALIDA') return f.faltaSalida;
+        return true;
+      });
+
+      const tbody = document.getElementById('tbodyHoy');
+      if (visibles.length === 0) {
+        const msg = filtroHoy === 'TODOS'
+          ? 'No hay personal programado hoy con los filtros actuales.'
+          : 'Sin omisiones al momento: el 100% del personal programado está al corriente.';
+        tbody.innerHTML = '<tr><td colspan="7" class="empty-msg">' + msg + '</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = visibles.map(function (f) {
+        const entHtml = f.entradaReg
+          ? '<strong>' + esc(f.entradaReg.hora) + '</strong> ' + badgeHorario(f.entradaReg.estatusHorario)
+          : (f.faltaEntrada ? '<span class="badge b-err">NO CHECÓ ENTRADA</span>' : '<span class="badge b-gray">Por entrar</span>');
+
+        const salHtml = f.salidaReg
+          ? '<strong>' + esc(f.salidaReg.hora) + '</strong> ' + badgeHorario(f.salidaReg.estatusHorario)
+          : (f.faltaSalida ? '<span class="badge b-err">NO CHECÓ SALIDA</span>' : '<span class="badge b-gray">Pendiente</span>');
+
+        const diagClass = f.severidad === 'err' ? 'b-err' : (f.severidad === 'warn' ? 'b-warn' : (f.severidad === 'ok' ? 'b-ok' : 'b-navy'));
+
+        return (
+          '<tr class="' + (f.esOmision ? 'row-omision' : '') + '">' +
+            '<td style="white-space:nowrap">' + esc(f.fecha) + '</td>' +
+            '<td><strong>' + esc(f.id) + '</strong> — ' + esc(f.nombre) + '</td>' +
+            '<td>' + esc(f.zona) + '</td>' +
+            '<td style="white-space:nowrap;color:#64748b">' + esc(f.horarioProg) + '</td>' +
+            '<td style="white-space:nowrap">' + entHtml + '</td>' +
+            '<td style="white-space:nowrap">' + salHtml + '</td>' +
+            '<td><span class="badge ' + diagClass + '">' + esc(f.diagnostico) + '</span></td>' +
+          '</tr>'
+        );
+      }).join('');
+    }
+
+    // ==================== 2. MATRIZ DÍA POR DÍA Y OMISIONES ====================
+    function construirMatrizDiaria() {
+      const fInicioStr = document.getElementById('fInicio').value;
+      const fFinStr = document.getElementById('fFin').value;
+      const hoyIso = datosCrudos.hoy || toISO(new Date());
+      const horaActualMin = horaAMinutos(datosCrudos.horaActual) || 0;
+
+      const dtInicio = parseISO(fInicioStr);
+      const dtFinRaw = parseISO(fFinStr);
+      const dtHoy = parseISO(hoyIso);
+      if (!dtInicio || !dtFinRaw) return [];
+
+      // Nunca marcar días futuros como falta
+      const dtFin = (dtHoy && dtFinRaw > dtHoy) ? dtHoy : dtFinRaw;
+      if (dtInicio > dtFin) return [];
+
+      // Indexar registros del periodo por clave "EMP|FECHA"
+      const idx = {};
+      (datosCrudos.registros || []).forEach(function (r) {
+        const key = r.idEmpleado + '|' + r.fecha;
+        if (!idx[key]) idx[key] = { entrada: null, salida: null };
+        if (r.tipo === 'ENTRADA' && !idx[key].entrada) idx[key].entrada = r;
+        if (r.tipo === 'SALIDA') idx[key].salida = r;
+      });
+
+      const emps = obtenerEmpleadosActivosFiltrados();
+      const filas = [];
+
+      // Tope de 62 días por consulta para mantener fluidez instantánea
+      let cursor = new Date(dtInicio.getFullYear(), dtInicio.getMonth(), dtInicio.getDate());
+      let diasContados = 0;
+      const fechasLista = [];
+      while (cursor <= dtFin && diasContados < 62) {
+        fechasLista.push({ iso: toISO(cursor), jsDay: cursor.getDay() });
+        cursor = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate() + 1);
+        diasContados++;
+      }
+
+      // Fechas más recientes primero para facilitar lectura de RH
+      fechasLista.reverse();
+
+      fechasLista.forEach(function (d) {
+        const esHoy = (d.iso === hoyIso);
+        emps.forEach(function (emp) {
+          const hor = obtenerHorarioDia(emp, d.jsDay);
+          const regDia = idx[emp.id + '|' + d.iso] || { entrada: null, salida: null };
+          if (hor.descanso && !regDia.entrada && !regDia.salida) return;
+          filas.push(evaluarDiaEmpleado(emp, d.iso, d.jsDay, regDia.entrada, regDia.salida, esHoy, horaActualMin));
+        });
+      });
+
+      return filas;
+    }
+
+    function renderizarTablaDiaria() {
+      const tbody = document.getElementById('tbodyDiario');
+      const visibles = modoDiario === 'OMISIONES'
+        ? matrizDiariaActual.filter(function (f) { return f.esOmision; })
+        : matrizDiariaActual;
+
+      const totalOmisiones = matrizDiariaActual.filter(function (f) { return f.esOmision; }).length;
+      document.getElementById('lblOmisionesCount').textContent =
+        visibles.length + ' fila(s) mostradas · ' + totalOmisiones + ' día(s) con omisión en el corte';
+
+      if (visibles.length === 0) {
+        const msg = modoDiario === 'OMISIONES'
+          ? 'Excelente: no hay días con omisión de entrada o salida en este periodo.'
+          : 'No hay días laborables para mostrar con los filtros seleccionados.';
+        tbody.innerHTML = '<tr><td colspan="8" class="empty-msg">' + msg + '</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = visibles.map(function (f) {
+        const entHtml = f.entradaReg
+          ? '<strong>' + esc(f.entradaReg.hora) + '</strong> ' + badgeHorario(f.entradaReg.estatusHorario)
+          : (f.faltaEntrada ? '<span class="badge b-err">NO CHECÓ</span>' : '<span class="badge b-gray">Por entrar</span>');
+
+        const salHtml = f.salidaReg
+          ? '<strong>' + esc(f.salidaReg.hora) + '</strong> ' + badgeHorario(f.salidaReg.estatusHorario)
+          : (f.faltaSalida ? '<span class="badge b-err">NO CHECÓ</span>' : '<span class="badge b-gray">Pendiente</span>');
+
+        const diagClass = f.severidad === 'err' ? 'b-err' : (f.severidad === 'warn' ? 'b-warn' : (f.severidad === 'ok' ? 'b-ok' : 'b-navy'));
+
+        return (
+          '<tr class="' + (f.esOmision ? 'row-omision' : '') + '">' +
+            '<td style="white-space:nowrap"><strong>' + esc(f.fecha) + '</strong></td>' +
+            '<td>' + esc(f.dia) + '</td>' +
+            '<td><strong>' + esc(f.id) + '</strong> — ' + esc(f.nombre) + '</td>' +
+            '<td>' + esc(f.zona) + '</td>' +
+            '<td style="white-space:nowrap">' + entHtml + '</td>' +
+            '<td style="white-space:nowrap">' + salHtml + '</td>' +
+            '<td style="white-space:nowrap">' + esc(f.horas) + '</td>' +
+            '<td><span class="badge ' + diagClass + '">' + esc(f.diagnostico) + '</span></td>' +
+          '</tr>'
+        );
+      }).join('');
+    }
+
+    // ==================== RESTO DEL TABLERO ====================
     function obtenerRegistrosFiltrados() {
       const fEmp = document.getElementById('fEmpleado').value;
       const fZona = document.getElementById('fZona').value;
       const fTipo = document.getElementById('fTipo').value;
 
-      return datosCrudos.registros.filter(function (r) {
+      return (datosCrudos.registros || []).filter(function (r) {
         if (fEmp !== 'TODOS' && r.idEmpleado !== fEmp) return false;
         if (fZona !== 'TODAS' && r.zona !== fZona) return false;
         if (fTipo === 'ALERTAS') {
@@ -711,29 +1114,15 @@
       });
     }
 
-    function detectarDispositivosCompartidos(registros) {
-      const mapa = {};
-      registros.forEach(function (r) {
-        if (!r.deviceId || r.deviceId === 'N/A') return;
-        if (!mapa[r.deviceId]) mapa[r.deviceId] = new Set();
-        mapa[r.deviceId].add(r.idEmpleado + ' (' + r.nombre + ')');
-      });
-      const compartidos = [];
-      Object.keys(mapa).forEach(function (dev) {
-        if (mapa[dev].size > 1) {
-          compartidos.push({ deviceId: dev, empleados: Array.from(mapa[dev]) });
-        }
-      });
-      return compartidos;
-    }
-
     function renderizarTodo() {
-      const regs = obtenerRegistrosFiltrados();
-      const compartidos = detectarDispositivosCompartidos(regs);
+      renderizarControlHoy();
+      matrizDiariaActual = construirMatrizDiaria();
+      renderizarTablaDiaria();
 
-      // KPIs
+      const regs = obtenerRegistrosFiltrados();
+
       let entradas = 0, aTiempo = 0, retardos = 0, salidas = 0, salAnt = 0, tExtra = 0, visitas = 0;
-      let totalMin = 0, jornadasValidas = 0, sinEntrada = 0, gpsAlertas = 0;
+      let totalMin = 0, jornadasValidas = 0, sinEntradaPrevia = 0, gpsAlertas = 0;
       const empActivos = new Set();
 
       regs.forEach(function (r) {
@@ -748,7 +1137,7 @@
           if (r.estatusHorario === 'SALIDA_ANTICIPADA') salAnt++;
           if (r.estatusHorario === 'TIEMPO_EXTRA') tExtra++;
           if (r.horasJornada === 'SIN_ENTRADA_PREVIA') {
-            sinEntrada++;
+            sinEntradaPrevia++;
           } else {
             const mins = parseMinutosJornada(r.horasJornada);
             if (mins > 0) {
@@ -761,55 +1150,57 @@
         }
       });
 
+      const diasConOmision = matrizDiariaActual.filter(function (f) { return f.esOmision; }).length;
+      const omSinEnt = matrizDiariaActual.filter(function (f) { return f.faltaEntrada; }).length;
+      const omSinSal = matrizDiariaActual.filter(function (f) { return f.faltaSalida; }).length;
+
       const basePunt = aTiempo + retardos;
       const pctPunt = basePunt > 0 ? Math.round((aTiempo / basePunt) * 100) : 0;
       const pctSalAnt = salidas > 0 ? Math.round((salAnt / salidas) * 100) : 0;
       const promMin = jornadasValidas > 0 ? Math.round(totalMin / jornadasValidas) : 0;
-      const totalAlertas = gpsAlertas + compartidos.length + sinEntrada;
 
       document.getElementById('kEntradas').textContent = entradas;
       document.getElementById('kEntradasSub').textContent = empActivos.size + ' trabajador(es) con actividad';
       document.getElementById('kPuntualidad').textContent = basePunt > 0 ? (pctPunt + '%') : '—';
       document.getElementById('kPuntualidadSub').textContent = aTiempo + ' a tiempo · ' + retardos + ' retardos';
-      document.getElementById('kSalidasAnt').textContent = salAnt;
-      document.getElementById('kSalidasSub').textContent = pctSalAnt + '% de salidas · ' + tExtra + ' tiempo extra';
+      document.getElementById('kOmisiones').textContent = diasConOmision;
+      document.getElementById('kOmisionesSub').textContent = omSinEnt + ' sin entrada · ' + omSinSal + ' sin salida';
       document.getElementById('kHoras').textContent = formatoHorasMin(totalMin);
       document.getElementById('kHorasSub').textContent = 'Prom. ' + formatoHorasMin(promMin) + '/jornada · ' + visitas + ' visitas';
-      document.getElementById('kAlertas').textContent = totalAlertas;
-      document.getElementById('kAlertasSub').textContent =
-        gpsAlertas + ' GPS · ' + compartidos.length + ' cel. compartido · ' + sinEntrada + ' sin entrada';
+      document.getElementById('kSalidasAnt').textContent = salAnt;
+      document.getElementById('kSalidasSub').textContent = pctSalAnt + '% de salidas · ' + tExtra + ' tiempo extra';
 
-      renderizarAuditoria(compartidos, gpsAlertas, sinEntrada, regs.length);
+      renderizarAuditoria(gpsAlertas, sinEntradaPrevia, diasConOmision, regs.length);
       renderizarGrafica(regs);
       renderizarTablaResumen(regs);
-      renderizarTablaDetalle(regs, compartidos);
+      renderizarTablaDetalle(regs);
     }
 
-    function renderizarAuditoria(compartidos, gpsAlertas, sinEntrada, totalRegs) {
+    function renderizarAuditoria(gpsAlertas, sinEntradaPrevia, diasConOmision, totalRegs) {
       const box = document.getElementById('auditBox');
-      if (totalRegs === 0) {
+      if (totalRegs === 0 && diasConOmision === 0) {
         box.className = 'audit-box';
         box.innerHTML = '';
         return;
       }
 
       const items = [];
-      compartidos.forEach(function (c) {
-        items.push('<li><strong>Dispositivo compartido (' + esc(c.deviceId) + '):</strong> usado por ' + esc(c.empleados.join(' y ')) + '.</li>');
-      });
-      if (gpsAlertas > 0) {
-        items.push('<li><strong>Alertas de señal GPS (' + gpsAlertas + '):</strong> revisa en la bitácora inferior las filas marcadas con <em>REVISAR_GPS_SIMULADO</em> o <em>SENAL_DEBIL</em>.</li>');
+      if (diasConOmision > 0) {
+        items.push('<li><strong>Omisiones de chequeo (' + diasConOmision + '):</strong> revisa arriba la tabla de <em>Registro Individual y Omisiones</em> para seguimiento con RH.</li>');
       }
-      if (sinEntrada > 0) {
-        items.push('<li><strong>Salidas sin entrada previa (' + sinEntrada + '):</strong> trabajadores que checaron salida sin haber registrado entrada ese día.</li>');
+      if (gpsAlertas > 0) {
+        items.push('<li><strong>Alertas de señal GPS (' + gpsAlertas + '):</strong> filas marcadas con <em>REVISAR_GPS_SIMULADO</em> o <em>SENAL_DEBIL</em> en la bitácora inferior.</li>');
+      }
+      if (sinEntradaPrevia > 0) {
+        items.push('<li><strong>Salidas sin entrada previa (' + sinEntradaPrevia + '):</strong> se registraron salidas sin haber abierto turno ese día.</li>');
       }
 
       if (items.length > 0) {
         box.className = 'audit-box warn';
-        box.innerHTML = '<strong>Semáforo de Auditoría — Incidencias detectadas en el corte:</strong><ul>' + items.join('') + '</ul>';
+        box.innerHTML = '<strong>Semáforo de Seguimiento RH:</strong><ul>' + items.join('') + '</ul>';
       } else {
         box.className = 'audit-box clean';
-        box.innerHTML = '<strong>Auditoría limpia (100%):</strong> Sin dispositivos compartidos, sin alertas de GPS simulado y sin jornadas incompletas en este periodo.';
+        box.innerHTML = '<strong>Periodo limpio (100%):</strong> Sin omisiones de entrada/salida y sin alertas de GPS sospechoso.';
       }
     }
 
@@ -821,10 +1212,9 @@
       });
 
       regs.forEach(function (r) {
-        const partes = r.fecha.split('-');
-        if (partes.length !== 3) return;
-        const dt = new Date(Number(partes[0]), Number(partes[1]) - 1, Number(partes[2]));
-        const jsDay = dt.getDay(); // 0=Dom ... 6=Sáb
+        const dt = parseISO(r.fecha);
+        if (!dt) return;
+        const jsDay = dt.getDay();
         const idx = jsDay === 0 ? 6 : jsDay - 1;
         if (r.tipo === 'ENTRADA') {
           if (r.estatusHorario === 'RETARDO') buckets[idx].late++;
@@ -865,19 +1255,21 @@
       const tbody = document.getElementById('tbodyResumen');
       const mapa = {};
 
+      // Iniciar con todos los empleados activos filtrados para mostrar también a quienes tuvieron 0 registros
+      obtenerEmpleadosActivosFiltrados().forEach(function (e) {
+        mapa[e.id] = {
+          id: e.id, nombre: e.nombre, zona: e.zona,
+          entradas: 0, aTiempo: 0, retardos: 0,
+          sinEnt: 0, sinSal: 0, salAnt: 0, totalMin: 0
+        };
+      });
+
       regs.forEach(function (r) {
         if (!mapa[r.idEmpleado]) {
           mapa[r.idEmpleado] = {
-            id: r.idEmpleado,
-            nombre: r.nombre,
-            zona: r.zona,
-            entradas: 0,
-            aTiempo: 0,
-            retardos: 0,
-            salAnt: 0,
-            tExtra: 0,
-            visitas: 0,
-            totalMin: 0
+            id: r.idEmpleado, nombre: r.nombre, zona: r.zona,
+            entradas: 0, aTiempo: 0, retardos: 0,
+            sinEnt: 0, sinSal: 0, salAnt: 0, totalMin: 0
           };
         }
         const m = mapa[r.idEmpleado];
@@ -887,18 +1279,21 @@
           if (r.estatusHorario === 'RETARDO') m.retardos++;
         } else if (r.tipo === 'SALIDA') {
           if (r.estatusHorario === 'SALIDA_ANTICIPADA') m.salAnt++;
-          if (r.estatusHorario === 'TIEMPO_EXTRA') m.tExtra++;
           m.totalMin += parseMinutosJornada(r.horasJornada);
-        } else if (r.tipo === 'VISITA') {
-          m.visitas++;
         }
+      });
+
+      matrizDiariaActual.forEach(function (f) {
+        if (!mapa[f.id]) return;
+        if (f.faltaEntrada) mapa[f.id].sinEnt++;
+        if (f.faltaSalida) mapa[f.id].sinSal++;
       });
 
       const lista = Object.values(mapa).sort(function (a, b) { return a.id.localeCompare(b.id); });
       document.getElementById('lblResumenCount').textContent = lista.length + ' trabajador(es)';
 
       if (lista.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="11" class="empty-msg">No hay registros en este periodo o con los filtros seleccionados.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="11" class="empty-msg">No hay trabajadores para mostrar con los filtros seleccionados.</td></tr>';
         return;
       }
 
@@ -916,13 +1311,13 @@
             '<td>' + esc(m.nombre) + '</td>' +
             '<td>' + esc(m.zona) + '</td>' +
             '<td>' + m.entradas + '</td>' +
-            '<td>' + m.aTiempo + '</td>' +
             '<td>' + (m.retardos > 0 ? '<span class="badge b-warn">' + m.retardos + '</span>' : '0') + '</td>' +
             '<td>' + pctHtml + '</td>' +
-            '<td>' + (m.salAnt > 0 ? '<span class="badge b-err">' + m.salAnt + '</span>' : '0') + '</td>' +
-            '<td>' + (m.tExtra > 0 ? '<span class="badge b-gold">' + m.tExtra + '</span>' : '0') + '</td>' +
-            '<td>' + m.visitas + '</td>' +
+            '<td>' + (m.sinEnt > 0 ? '<span class="badge b-err">' + m.sinEnt + '</span>' : '0') + '</td>' +
+            '<td>' + (m.sinSal > 0 ? '<span class="badge b-err">' + m.sinSal + '</span>' : '0') + '</td>' +
+            '<td>' + (m.salAnt > 0 ? '<span class="badge b-warn">' + m.salAnt + '</span>' : '0') + '</td>' +
             '<td><strong>' + formatoHorasMin(m.totalMin) + '</strong></td>' +
+            '<td class="no-print"><button class="btn-mini" onclick="verExpedienteEmpleado(\'' + esc(m.id) + '\')">Ver días</button></td>' +
           '</tr>'
         );
       }).join('');
@@ -941,14 +1336,13 @@
       return '<span class="badge b-gray">' + esc(est || '-') + '</span>';
     }
 
-    function renderizarTablaDetalle(regs, compartidos) {
+    function renderizarTablaDetalle(regs) {
       const tbody = document.getElementById('tbodyDetalle');
-      const setComp = new Set(compartidos.map(function (c) { return c.deviceId; }));
-      const ordenados = regs.slice().reverse(); // Más recientes arriba
+      const ordenados = regs.slice().reverse();
       document.getElementById('lblDetalleCount').textContent = ordenados.length + ' registro(s)';
 
       if (ordenados.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="11" class="empty-msg">Sin registros para mostrar.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="10" class="empty-msg">Sin registros para mostrar.</td></tr>';
         return;
       }
 
@@ -956,10 +1350,6 @@
         const gpsBadge = r.alertaGps === 'OK'
           ? '<span class="badge b-ok">OK (' + r.precision + 'm)</span>'
           : '<span class="badge b-err">' + esc(r.alertaGps) + ' (' + r.precision + 'm)</span>';
-
-        const devHtml = setComp.has(r.deviceId)
-          ? '<span class="badge b-err" title="Dispositivo compartido">' + esc(r.deviceId) + '</span>'
-          : '<span style="font-size:11.5px;color:#64748b">' + esc(r.deviceId) + '</span>';
 
         const mapaHtml = r.mapa
           ? '<a class="map-link" href="' + esc(r.mapa) + '" target="_blank" rel="noopener">Ver pin</a>'
@@ -976,11 +1366,71 @@
             '<td>' + badgeHorario(r.estatusHorario) + '</td>' +
             '<td style="white-space:nowrap">' + esc(r.horasJornada) + '</td>' +
             '<td>' + gpsBadge + '</td>' +
-            '<td>' + devHtml + '</td>' +
             '<td class="no-print">' + mapaHtml + '</td>' +
           '</tr>'
         );
       }).join('');
+    }
+
+    function descargarArchivoCSV(nombreArchivo, encabezados, filas) {
+      const escapar = function (v) {
+        const s = String(v == null ? '' : v).replace(/"/g, '""');
+        return '"' + s + '"';
+      };
+      const lineas = [encabezados.join(',')];
+      filas.forEach(function (fila) {
+        lineas.push(fila.map(escapar).join(','));
+      });
+      const blob = new Blob(['\uFEFF' + lineas.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = nombreArchivo;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportarOmisionesCSV() {
+      const lista = modoDiario === 'OMISIONES'
+        ? matrizDiariaActual.filter(function (f) { return f.esOmision; })
+        : matrizDiariaActual;
+
+      if (lista.length === 0) {
+        alert('No hay filas para exportar en la vista actual.');
+        return;
+      }
+
+      const encabezados = [
+        'Fecha', 'Dia', 'ID_Empleado', 'Trabajador', 'Sucursal_o_Zona',
+        'Horario_Programado', 'Entrada', 'Estatus_Entrada', 'Salida',
+        'Estatus_Salida', 'Horas_Jornada', 'Diagnostico'
+      ];
+
+      const filas = lista.map(function (f) {
+        return [
+          f.fecha,
+          f.dia,
+          f.id,
+          f.nombre,
+          f.zona,
+          f.horarioProg,
+          f.entradaReg ? f.entradaReg.hora : (f.faltaEntrada ? 'NO CHECO' : 'POR ENTRAR'),
+          f.entradaReg ? f.entradaReg.estatusHorario : (f.faltaEntrada ? 'OMISION' : '-'),
+          f.salidaReg ? f.salidaReg.hora : (f.faltaSalida ? 'NO CHECO' : 'PENDIENTE'),
+          f.salidaReg ? f.salidaReg.estatusHorario : (f.faltaSalida ? 'OMISION' : '-'),
+          f.horas,
+          f.diagnostico
+        ];
+      });
+
+      const prefijo = modoDiario === 'OMISIONES' ? 'Omisiones_RH_' : 'Control_Diario_RH_';
+      descargarArchivoCSV(
+        prefijo + document.getElementById('fInicio').value + '_a_' + document.getElementById('fFin').value + '.csv',
+        encabezados,
+        filas
+      );
     }
 
     function exportarCSV() {
@@ -994,33 +1444,20 @@
         'Lugar_o_Nota','Direccion_Detectada','Precision_GPS_m','Alerta_GPS',
         'Estatus_Horario','Horas_Jornada','ID_Dispositivo','Mapa'
       ];
-      const escapar = function (v) {
-        const s = String(v == null ? '' : v).replace(/"/g, '""');
-        return '"' + s + '"';
-      };
-
-      const lineas = [encabezados.join(',')];
-      regs.forEach(function (r) {
-        lineas.push([
+      const filas = regs.map(function (r) {
+        return [
           r.fecha, r.hora, r.idEmpleado, r.nombre, r.zona, r.tipo,
           r.nota, r.direccion, r.precision, r.alertaGps,
           r.estatusHorario, r.horasJornada, r.deviceId, r.mapa
-        ].map(escapar).join(','));
+        ];
       });
-
-      // BOM UTF-8 (\uFEFF) para que Excel abra acentos y ñ sin caracteres raros
-      const blob = new Blob(['\uFEFF' + lineas.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'Reporte_Asistencia_' + document.getElementById('fInicio').value + '_a_' + document.getElementById('fFin').value + '.csv';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
+      descargarArchivoCSV(
+        'Bitacora_Asistencia_' + document.getElementById('fInicio').value + '_a_' + document.getElementById('fFin').value + '.csv',
+        encabezados,
+        filas
+      );
     }
 
-    // Reingresar automático si ya abrió sesión en esta pestaña
     if (adminKeyActual) {
       fijarFechasSemana(0);
       cargarDatos(true).then(function (ok) {
